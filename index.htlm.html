@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: jeu de classe, joyeux, lisible de loin (projeté)
+   IDEA: le badge d'accréditation d'un agent d'accueil, à compléter chiffre par chiffre
+   PICTURE: un grand badge sur cordon avec 4 cases de code, qui se remplissent
+   COLOUR and TYPE: pétrole profond, corail, jaune soleil ; Baloo 2 + Nunito
+   LAYOUT: bandeau de jeu en haut (chrono, prof), écran unique qui change d'étape */
+:root{color-scheme:light;--pet:#0f4c5c;--pet2:#0a3540;--cor:#ff5a4e;--sun:#ffd23f;--bg:#f4f7f6;--ink:#10262c;--ok:#1d9a6c;--ko:#d63a2f;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:22px}
+button,select{font:inherit;font-size:18px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 20px;font-weight:800}
+button:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.top{background:var(--pet2);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px)}
+.top b{font-family:"Baloo 2";font-size:24px}
+.top .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chrono{font:800 30px "Baloo 2";font-variant-numeric:tabular-nums;background:#ffffff1a;border-radius:10px;padding:2px 14px;min-width:110px;text-align:center}
+.chrono.low{color:var(--sun)}
+.ghost{background:#ffffff22;color:#fff}
+.btn{background:var(--cor);color:#fff;font-size:20px;min-height:56px;padding:12px 28px}
+.btn2{background:var(--pet);color:#fff}
+.btn3{background:#e3ebe9;color:var(--ink)}
+.band{padding:clamp(22px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{background:var(--pet);color:#fff}
+.hero .band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{font-size:21px;max-width:34em}
+.lead{font-size:20px;max-width:46em}
+.badgewrap{display:flex;justify-content:center}
+.badge{width:min(360px,100%)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
+.step{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 0 #0f4c5c22;border:3px solid transparent;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:170px}
+.step .n{font:800 18px "Baloo 2";color:var(--cor)}
+.step .t{font:800 24px "Baloo 2"}
+.step.done{border-color:var(--ok)}
+.step.done .n{color:var(--ok)}
+.step .d{margin-top:auto;font-weight:800;font-size:15px}
+.q{background:var(--card);border-radius:16px;padding:16px 20px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;border:3px solid transparent}
+.q.ok{border-color:var(--ok)}.q.ko{border-color:var(--ko)}
+.q p{margin:0;font-size:20px}
+select{width:100%;min-height:52px;border-radius:12px;border:2px solid #b9cbc7;padding:8px 12px;background:#fff;color:var(--ink)}
+.nb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pet);color:#fff;font-weight:800;margin-right:8px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.c{background:var(--card);border-radius:16px;padding:16px;border:3px solid transparent;display:flex;flex-direction:column;gap:12px}
+.c.ok{border-color:var(--ok)}.c.ko{border-color:var(--ko)}
+.c p{margin:0;font-size:20px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button{background:#e3ebe9;color:var(--ink);font-size:16px;padding:8px}
+.two button.on.g{background:var(--ok);color:#fff}.two button.on.b{background:var(--ko);color:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pool button{background:#fff;color:var(--ink);border:2px dashed var(--pet);font-size:18px}
+.pool button:disabled{opacity:.25}
+.order{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.order li{background:#fff;border-radius:14px;min-height:60px;display:flex;align-items:center;padding:8px 16px;font-size:20px;font-weight:700;border:3px solid #d3dfdc}
+.order li.ok{border-color:var(--ok)}.order li.ko{border-color:var(--ko)}
+.order li .nb{flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.msg{font-size:20px;font-weight:800}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.win{background:var(--sun);border-radius:18px;padding:18px 22px;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.win .big{font:800 64px/1 "Baloo 2";background:#fff;border-radius:14px;padding:6px 26px;color:var(--pet)}
+.hint{background:#fff6d6;border-left:6px solid var(--sun);padding:10px 16px;border-radius:8px;margin-top:12px}
+.code{display:flex;gap:12px;justify-content:center;margin:22px 0}
+.code input{width:84px;height:100px;text-align:center;font:800 56px "Baloo 2";border-radius:16px;border:3px solid var(--pet);color:var(--pet)}
+.memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.memo div{background:#fff;border-radius:16px;padding:18px 22px;color:var(--ink)}
+.memo li{margin:4px 0}
+.prof{position:fixed;inset:0;background:#0a354099;display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;z-index:9;overflow:auto}
+.prof.open{display:flex}
+.prof .box{background:#fff;border-radius:18px;max-width:900px;width:100%;padding:24px 28px;font-size:16px}
+.prof h3{margin-top:14px;color:var(--pet)}
+.prof ul{margin:4px 0 0;padding-left:20px}
+.small{font-size:14px;opacity:.8}
+@media(max-width:700px){.hero .band{grid-template-columns:1fr}.q{grid-template-columns:1fr}.code input{width:64px;height:80px;font-size:42px}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>Mission Accueil</b>
+  <div class="r">
+    <span class="chrono" id="chrono">40:00</span>
+    <button class="ghost" id="tgo">Lancer le chrono</button>
+    <button class="ghost" id="profBtn">Espace prof</button>
+  </div>
+</div>
+<main id="app"></main>
+
+<div class="prof" id="prof" role="dialog" aria-modal="true" aria-label="Espace prof">
+  <div class="box">
+    <div class="bar" style="margin:0;justify-content:space-between"><h2 style="margin:0">Corrigé</h2><button class="btn3" id="profClose">Fermer</button></div>
+    <div id="corr"></div>
+    <div class="bar"><button class="btn3" id="reset">Recommencer toute la partie</button></div>
+  </div>
+</div>
+
+<script>
+{
+const E=[
+ {t:"Qui suis-je ?",n:"Épreuve 1",d:"Retrouve le métier qui se cache derrière chaque devinette.",digit:4,
+  hint:"Attention : deux métiers de la liste ne sont pas des métiers de l'accueil, mais du commerce et de la vente.",
+  opts:["Réceptionniste d'hôtel","Standardiste","Agent(e) d'escale","Hôte / hôtesse d'accueil","Agent(e) d'accueil en mairie","Conseiller(ère) en séjour","Vendeur / vendeuse","Employé(e) de libre-service"],
+  qs:[["J'accueille les clients à leur arrivée, je leur remets la clé de leur chambre et je prépare leur facture au départ.",0],
+      ["Je réponds au téléphone toute la journée et je transfère les appels vers la bonne personne.",1],
+      ["Je travaille à l'aéroport : j'enregistre les bagages et je vérifie les cartes d'embarquement.",2],
+      ["Je suis à l'entrée d'une entreprise : je remets un badge aux visiteurs et je préviens la personne qu'ils viennent voir.",3],
+      ["Je renseigne les habitants sur leurs démarches (carte d'identité, inscription à la cantine…) et je les oriente vers le bon bureau.",4],
+      ["Je conseille les touristes sur les visites, les restaurants et les hébergements de la région.",5]]},
+ {t:"Où travailler ?",n:"Épreuve 2",d:"Associe chaque professionnel de l'accueil à son lieu de travail.",digit:2,
+  hint:"Pense à ce que demandent les clients : une chambre, un vol, un rendez-vous, un billet, une visite, un appel…",
+  opts:["Un hôtel","Un aéroport","Un cabinet médical ou un hôpital","Un cinéma ou un parc d'attractions","Un office de tourisme","Le standard d'une entreprise"],
+  qs:[["Le / la réceptionniste",0],["L'agent(e) d'escale",1],["Le / la secrétaire médical(e)",2],["L'agent(e) de billetterie",3],["Le conseiller / la conseillère en séjour",4],["Le / la standardiste",5]]},
+ {t:"Bon réflexe ou faux pas ?",n:"Épreuve 3",d:"Un client arrive à l'accueil. Classe chaque attitude.",digit:8,
+  hint:"Mets-toi à la place du client : est-ce que tu aurais envie de revenir ?",
+  cards:[["Dire « Bonjour » en regardant le client dans les yeux",1],["Mâcher un chewing-gum",0],["Sourire",1],["Finir son appel personnel avant de s'occuper du client",0],
+         ["Vouvoyer le client",1],["Répondre « Je sais pas, c'est pas mon travail »",0],["Reformuler la demande pour être sûr(e) d'avoir compris",1],["Rester assis(e), bras croisés, sans lever les yeux",0],
+         ["Avoir une tenue propre et adaptée",1],["Tutoyer le client pour être sympa",0]]},
+ {t:"Dans l'ordre !",n:"Épreuve 4",d:"Remets les étapes d'un accueil physique dans le bon ordre. Clique sur les étapes, de la première à la dernière.",digit:6,
+  hint:"On commence toujours par le contact, et on termine toujours par une formule de politesse.",
+  steps:["Saluer avec le sourire : « Bonjour madame »","Écouter la demande du client","Reformuler : « Si j'ai bien compris, vous cherchez… »","Répondre ou orienter vers le bon service","Prendre congé : « Bonne journée, au revoir ! »"],
+  mix:[3,0,4,2,1]}
+];
+const CODE=E.map(e=>e.digit).join('');
+let S={done:[false,false,false,false]},cur=null,ans={},ord=[];
+try{const s=JSON.parse(localStorage.getItem('missionAccueil')||'null');if(s&&Array.isArray(s.done))S=s}catch(e){}
+const save=()=>{try{localStorage.setItem('missionAccueil',JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function badge(){
+  const slots=E.map((e,i)=>{const x=58+i*62;const on=S.done[i];
+    return `<rect x="${x}" y="300" width="52" height="66" rx="10" fill="${on?'#ffd23f':'#fff'}" stroke="#0f4c5c" stroke-width="3"/>
+    <text x="${x+26}" y="348" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="38" fill="#0f4c5c">${on?e.digit:'?'}</text>`}).join('');
+  return `<svg class="badge" viewBox="0 0 360 420" role="img" aria-label="Badge d'agent d'accueil, code ${S.done.filter(Boolean).length} sur 4">
+  <path d="M150 0 L170 90 L190 90 L210 0" fill="none" stroke="#ff5a4e" stroke-width="16"/>
+  <rect x="160" y="80" width="40" height="34" rx="6" fill="#c9d6d3"/>
+  <rect x="30" y="106" width="300" height="300" rx="26" fill="#0a3540" opacity=".35" transform="translate(6 8)"/>
+  <rect x="30" y="106" width="300" height="300" rx="26" fill="#fff"/>
+  <rect x="30" y="106" width="300" height="72" rx="26" fill="#ff5a4e"/><rect x="30" y="150" width="300" height="28" fill="#ff5a4e"/>
+  <text x="180" y="152" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="28" fill="#fff">ACCUEIL</text>
+  <circle cx="92" cy="232" r="38" fill="#e3ebe9"/><circle cx="92" cy="220" r="15" fill="#0f4c5c"/><path d="M64 262 q28 -34 56 0" fill="#0f4c5c"/>
+  <rect x="146" y="206" width="150" height="14" rx="7" fill="#0f4c5c"/><rect x="146" y="232" width="110" height="12" rx="6" fill="#c9d6d3"/><rect x="146" y="254" width="130" height="12" rx="6" fill="#c9d6d3"/>
+  <text x="180" y="290" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#0f4c5c">CODE D'ACTIVATION</text>
+  ${slots}</svg>`;
+}
+
+function home(){
+  cur=null;
+  const all=S.done.every(Boolean);
+  app.innerHTML=`<section class="hero"><div class="band">
+    <div><h1>Mission Accueil</h1>
+    <p>Le grand salon des métiers ouvre dans quelques minutes… et l'équipe d'accueil est absente ! Le directeur vous confie la mission de la remplacer.</p>
+    <p>Réussissez les 4 épreuves : chacune donne un chiffre du code qui active votre <b>badge d'agent d'accueil</b>.</p></div>
+    <div class="badgewrap">${badge()}</div></div></section>
+  <div class="band"><h2>Les épreuves</h2>
+   <div class="steps">${E.map((e,i)=>`<button class="step${S.done[i]?' done':''}" data-i="${i}"><span class="n">${e.n}</span><span class="t">${esc(e.t)}</span><span>${esc(e.d)}</span><span class="d">${S.done[i]?'Réussie · chiffre '+e.digit:'À faire'}</span></button>`).join('')}</div>
+   <div class="bar"><button class="btn" id="final" ${all?'':'disabled style="opacity:.45;cursor:not-allowed"'}>Activer le badge</button>
+   <span class="small">${all?'Tous les chiffres sont trouvés !':'Le badge s\'active quand les 4 chiffres sont trouvés.'}</span></div></div>`;
+  app.querySelectorAll('.step').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  const f=document.getElementById('final');if(all)f.onclick=finale;
+}
+
+function head(i){const e=E[i];return `<div class="bar" style="margin:0 0 10px"><button class="btn3" id="back">← Retour aux épreuves</button></div><span class="n" style="font:800 20px 'Baloo 2';color:var(--cor)">${e.n}</span><h2>${esc(e.t)}</h2><p class="lead">${esc(e.d)}</p>`}
+function foot(i){return `<div class="bar"><button class="btn" id="check">Vérifier</button><button class="btn3" id="hintB">Indice</button><span class="msg" id="msg" aria-live="polite"></span></div><div id="hintBox"></div><div id="winBox"></div>`}
+function wire(i,check){
+  document.getElementById('back').onclick=home;
+  document.getElementById('hintB').onclick=()=>{document.getElementById('hintBox').innerHTML=`<div class="hint">${esc(E[i].hint)}</div>`};
+  document.getElementById('check').onclick=()=>{const [ok,tot]=check();const m=document.getElementById('msg');
+    if(ok===tot){m.className='msg ok';m.textContent=`${ok} / ${tot} : bravo !`;S.done[i]=true;save();
+      document.getElementById('winBox').innerHTML=`<div class="win pop"><span class="big">${E[i].digit}</span><div><h3 style="margin:0">Chiffre gagné !</h3>Notez-le sur votre fiche, puis retournez aux épreuves.</div><button class="btn2" id="back2">Retour aux épreuves</button></div>`;
+      document.getElementById('back2').onclick=home;}
+    else{m.className='msg ko';m.textContent=`${ok} / ${tot} bonnes réponses. Corrigez les cases en rouge.`}};
+}
+
+function open(i){
+  cur=i;const e=E[i];window.scrollTo(0,0);
+  if(i<2){
+    app.innerHTML=`<div class="band">${head(i)}${e.qs.map((q,k)=>`<div class="q" id="q${k}"><p><span class="nb">${k+1}</span>${esc(q[0])}</p>
+      <select id="s${k}" aria-label="Réponse ${k+1}"><option value="">Choisir…</option>${e.opts.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select></div>`).join('')}${foot(i)}</div>`;
+    wire(i,()=>{let ok=0;e.qs.forEach((q,k)=>{const v=document.getElementById('s'+k).value;const g=v!==''&&+v===q[1];ok+=g;document.getElementById('q'+k).className='q '+(g?'ok':'ko')});return [ok,e.qs.length]});
+  }else if(i===2){
+    ans={};
+    app.innerHTML=`<div class="band">${head(i)}<div class="cards">${e.cards.map((c,k)=>`<div class="c" id="c${k}"><p>${esc(c[0])}</p><div class="two"><button class="g" data-k="${k}" data-v="1">Bon réflexe</button><button class="b" data-k="${k}" data-v="0">Faux pas</button></div></div>`).join('')}</div>${foot(i)}</div>`;
+    app.querySelectorAll('.two button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;ans[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+    wire(i,()=>{let ok=0;e.cards.forEach((c,k)=>{const g=ans[k]===c[1];ok+=g;document.getElementById('c'+k).className='c '+(g?'ok':'ko')});return [ok,e.cards.length]});
+  }else{
+    ord=[];
+    const draw=()=>{
+      document.getElementById('pool').innerHTML=e.mix.map(j=>`<button data-j="${j}" ${ord.includes(j)?'disabled':''}>${esc(e.steps[j])}</button>`).join('');
+      document.getElementById('ord').innerHTML=e.steps.map((s,k)=>`<li id="o${k}"><span class="nb">${k+1}</span>${ord[k]!==undefined?esc(e.steps[ord[k]]):'<span class="small">…</span>'}</li>`).join('');
+      document.querySelectorAll('#pool button').forEach(b=>b.onclick=()=>{ord.push(+b.dataset.j);draw()});
+    };
+    app.innerHTML=`<div class="band">${head(i)}<div class="pool" id="pool"></div><ol class="order" id="ord"></ol><div class="bar" style="margin-top:12px"><button class="btn3" id="undo">Annuler la dernière</button><button class="btn3" id="clr">Tout effacer</button></div>${foot(i)}</div>`;
+    draw();
+    document.getElementById('undo').onclick=()=>{ord.pop();draw()};
+    document.getElementById('clr').onclick=()=>{ord=[];draw()};
+    wire(i,()=>{let ok=0;e.steps.forEach((s,k)=>{const g=ord[k]===k;ok+=g;document.getElementById('o'+k).className=g?'ok':'ko'});return [ok,e.steps.length]});
+  }
+}
+
+function finale(){
+  window.scrollTo(0,0);
+  app.innerHTML=`<section class="hero"><div class="band"><div><h1>Activez votre badge</h1><p>Entrez les 4 chiffres gagnés, dans l'ordre des épreuves.</p>
+   <div class="code">${[0,1,2,3].map(k=>`<input id="d${k}" inputmode="numeric" maxlength="1" aria-label="Chiffre ${k+1}">`).join('')}</div>
+   <div class="bar"><button class="btn" id="go" style="background:var(--sun);color:var(--pet2)">Valider le code</button><button class="ghost" id="back">← Retour</button><span class="msg" id="msg" style="color:#fff"></span></div></div>
+   <div class="badgewrap">${badge()}</div></div></section>`;
+  const ins=[0,1,2,3].map(k=>document.getElementById('d'+k));
+  ins.forEach((n,k)=>n.oninput=()=>{n.value=n.value.replace(/\D/g,'');if(n.value&&k<3)ins[k+1].focus()});
+  ins[0].focus();
+  document.getElementById('back').onclick=home;
+  document.getElementById('go').onclick=()=>{const v=ins.map(n=>n.value).join('');if(v===CODE)victory();else document.getElementById('msg').textContent='Code incorrect… vérifiez vos chiffres !'};
+}
+
+function victory(){
+  window.scrollTo(0,0);
+  app.innerHTML=`<section class="hero"><div class="band"><div><h1 class="pop">Mission réussie !</h1><p>Votre badge est activé : vous êtes officiellement <b>agents d'accueil</b> du salon. Le directeur peut ouvrir les portes !</p></div><div class="badgewrap">${badge()}</div></div></section>
+  <div class="band"><h2>À retenir</h2><div class="memo">
+   <div><h3>Les 3 missions de l'accueil</h3><ul><li><b>Accueillir</b> : saluer, mettre à l'aise</li><li><b>Informer</b> : répondre aux questions</li><li><b>Orienter</b> : diriger vers le bon service ou la bonne personne</li></ul></div>
+   <div><h3>La règle des 4 × 20</h3><ul><li>Les <b>20 premières secondes</b></li><li>Les <b>20 premiers mots</b></li><li>Les <b>20 premiers gestes</b></li><li>Les <b>20 cm</b> du visage : le sourire</li></ul><span class="small">Tout se joue dès le premier contact.</span></div>
+   <div><h3>Où travailler dans l'accueil ?</h3>Hôtels, aéroports et gares, mairies, hôpitaux, offices de tourisme, entreprises, salons, cinémas, parcs d'attractions…</div>
+  </div><div class="bar"><button class="btn3" id="back">← Retour aux épreuves</button></div></div>`;
+  document.getElementById('back').onclick=home;
+}
+
+// Espace prof
+const corr=document.getElementById('corr');
+corr.innerHTML=`<p><b>Code final : ${CODE}</b> (un chiffre par épreuve, dans l'ordre).</p>`+
+ E.map((e,i)=>`<h3>${e.n} · ${esc(e.t)} → chiffre ${e.digit}</h3><ul>${
+   e.qs?e.qs.map((q,k)=>`<li>${k+1}. ${esc(e.opts[q[1]])}</li>`).join(''):
+   e.cards?e.cards.map(c=>`<li>${c[1]?'✔ Bon réflexe':'✘ Faux pas'} : ${esc(c[0])}</li>`).join(''):
+   e.steps.map((s,k)=>`<li>${k+1}. ${esc(s)}</li>`).join('')}</ul>`).join('')+
+ `<p class="small">Déroulé conseillé (1 h) : 5 min de lancement, environ 10 min par épreuve, 5 min pour le code final et la trace écrite. La progression est gardée dans ce navigateur si la page est rechargée.</p>`;
+const prof=document.getElementById('prof');
+document.getElementById('profBtn').onclick=()=>prof.classList.add('open');
+document.getElementById('profClose').onclick=()=>prof.classList.remove('open');
+prof.onclick=ev=>{if(ev.target===prof)prof.classList.remove('open')};
+document.getElementById('reset').onclick=()=>{S={done:[false,false,false,false]};save();prof.classList.remove('open');home()};
+
+// Chrono 40 min
+let left=40*60,run=false,tm=null;const ch=document.getElementById('chrono'),tg=document.getElementById('tgo');
+const show=()=>{ch.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');ch.classList.toggle('low',left<=300)};
+tg.onclick=()=>{run=!run;tg.textContent=run?'Pause':'Reprendre';if(run){tm=setInterval(()=>{if(left>0){left--;show()}else{clearInterval(tm);run=false;tg.textContent='Temps écoulé'}},1000)}else clearInterval(tm)};
+show();home();
+}
+</script>
+</body>
+</html>
