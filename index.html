@@ -90,7 +90,7 @@ select{width:100%;min-height:52px;border-radius:12px;border:2px solid #b9cbc7;pa
   <div class="r">
     <span class="chrono" id="chrono">40:00</span>
     <button class="ghost" id="tgo">Lancer le chrono</button>
-    <button class="ghost" id="profBtn">Espace prof</button>
+    <button class="ghost" id="profBtn" hidden>Espace prof</button>
   </div>
 </div>
 <main id="app"></main>
@@ -240,7 +240,10 @@ corr.innerHTML=`<p><b>Code final : ${CODE}</b> (un chiffre par épreuve, dans l'
    e.steps.map((s,k)=>`<li>${k+1}. ${esc(s)}</li>`).join('')}</ul>`).join('')+
  `<p class="small">Déroulé conseillé (1 h) : 5 min de lancement, environ 10 min par épreuve, 5 min pour le code final et la trace écrite. La progression est gardée dans ce navigateur si la page est rechargée.</p>`;
 const prof=document.getElementById('prof');
-document.getElementById('profBtn').onclick=()=>prof.classList.add('open');
+const pb=document.getElementById('profBtn');
+const showProf=()=>{pb.hidden=location.hash!=='#prof'};
+showProf();window.addEventListener('hashchange',showProf);
+pb.onclick=()=>prof.classList.add('open');
 document.getElementById('profClose').onclick=()=>prof.classList.remove('open');
 prof.onclick=ev=>{if(ev.target===prof)prof.classList.remove('open')};
 document.getElementById('reset').onclick=()=>{S={done:[false,false,false,false]};save();prof.classList.remove('open');home()};
